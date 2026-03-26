@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenerEdge — Find Your Lender Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-dark:  #1B5E45;
+      --teal-mid:   #2E7D5E;
+      --teal-light: #3A9B74;
+      --cream:      #F5F7F0;
+      --cream-dark: #EAF0E6;
+      --coral:      #D4614A;
+      --white:      #FFFFFF;
+      --text-dark:  #1A2E1F;
+      --text-mid:   #3D5A45;
+      --text-light: #6B8A72;
+      --border:     #D6E4D8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── SHARED ── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Nunito', sans-serif !important;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem) !important;
+      font-weight: 800 !important;
+      color: var(--teal-dark) !important;
+      -webkit-text-fill-color: var(--teal-dark) !important;
+      background: none !important;
+      overflow: visible !important;
+      line-height: 1.2 !important;
+      margin-bottom: 1.5rem;
+    }
+    .full-sep { width: 100%; height: 1px; background: var(--border); }
+
+    /* ── SECTION 1: HOW IT WORKS ── */
+    .how-section {
+      background: var(--white);
+      padding: 5rem 2rem;
+    }
+    .how-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 3rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .step {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      background: var(--white);
+      transition: background 0.25s;
+    }
+    .step:last-child { border-right: none; }
+    .step:hover { background: var(--cream); }
+    .step-num {
+      width: 48px; height: 48px;
+      background: var(--teal-dark);
+      color: #fff;
+      border-radius: 50%;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+    .step h3 {
+      font-family: 'Nunito', sans-serif !important;
+      font-size: 1rem !important;
+      font-weight: 800 !important;
+      color: var(--teal-dark) !important;
+      -webkit-text-fill-color: var(--teal-dark) !important;
+      background: none !important;
+      overflow: visible !important;
+      margin-bottom: 0.5rem;
+    }
+    .step p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ── SECTION 2: ADVANTAGE CARDS ── */
+    .advantage-section {
+      background: var(--cream);
+      padding: 5rem 2rem;
+    }
+    .advantage-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: left;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal-light);
+      box-shadow: 0 8px 32px rgba(27,94,69,0.1);
+    }
+    .card-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+    .card-title {
+      font-family: 'Nunito', sans-serif !important;
+      font-size: 1.05rem !important;
+      font-weight: 800 !important;
+      color: var(--teal-dark) !important;
+      -webkit-text-fill-color: var(--teal-dark) !important;
+      background: none !important;
+      overflow: visible !important;
+      line-height: 1.4 !important;
+      padding-bottom: 2px !important;
+      margin-bottom: 0.6rem !important;
+      display: block;
+    }
+    .card-body { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ── SECTION 3: TWO-COL FEATURE ── */
+    .feature-section {
+      background: var(--white);
+      padding: 5rem 2rem;
+    }
+    .feature-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .feature-text .section-title { margin-bottom: 1rem; }
+    .feature-text p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .bullets-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .bullets-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .bullet-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--teal-dark);
+      color: #fff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feature-visual {
+      background: var(--teal-dark);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .pill-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+      transition: background 0.2s;
+    }
+    .pill-item:hover { background: rgba(255,255,255,0.13); }
+    .pill-check {
+      width: 22px; height: 22px;
+      background: #7EDDB0;
+      border-radius: 50%;
+      color: var(--teal-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION 4: CALLOUT (dark, with new text) ── */
+    .callout-section {
+      background: var(--teal-dark);
+      padding: 5rem 2rem;
+    }
+    .callout-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .callout-box .section-label { color: #7EDDB0; }
+    .callout-box p {
+      color: rgba(255,255,255,0.92);
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 auto 2rem;
+      font-weight: 400;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      background: #ffffff;
+      color: var(--teal-dark) !important;
+      -webkit-text-fill-color: var(--teal-dark) !important;
+      border: none;
+      padding: 0.95rem 2.2rem;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
+    .btn-outline-white {
+      background: transparent;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: 2px solid rgba(255,255,255,0.6);
+      padding: 0.95rem 2.2rem;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+    /* ── SECTION 5: CTA (light) ── */
+    .cta-section {
+      background: var(--cream);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .cta-title {
+      font-family: 'Nunito', sans-serif !important;
+      font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
+      font-weight: 800 !important;
+      color: var(--teal-dark) !important;
+      -webkit-text-fill-color: var(--teal-dark) !important;
+      background: none !important;
+      overflow: visible !important;
+      line-height: 1.15 !important;
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      background: var(--teal-dark);
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: none;
+      padding: 0.95rem 2.2rem;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--teal-mid); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--teal-dark) !important;
+      -webkit-text-fill-color: var(--teal-dark) !important;
+      border: 2px solid var(--teal-dark);
+      padding: 0.95rem 2.2rem;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover {
+      background: var(--teal-dark);
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      transform: translateY(-2px);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .steps-row { grid-template-columns: 1fr; }
+      .step { border-right: none; border-bottom: 1px solid var(--border); }
+      .step:last-child { border-bottom: none; }
+      .feature-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .callout-box { padding: 2.5rem 1.5rem; }
+      .how-section, .advantage-section, .feature-section,
+      .callout-section, .cta-section { padding: 3.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 1: HOW IT WORKS -->
+  <div class="how-section reveal">
+    <div class="how-inner">
+      <span class="section-label">The GenerEdge Advantage</span>
+      <h2 class="section-title">Smarter Funding</h2>
+      <div class="steps-row">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Connect to a Network of Lenders</h3>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Fill Out One Application</h3>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Get a Low Interest-Rate Loan</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-sep"></div>
+
+  <!-- SECTION 2: ADVANTAGE CARDS -->
+  <div class="advantage-section reveal">
+    <div class="advantage-inner">
+      <span class="section-label">Why GenerEdge</span>
+      <h2 class="section-title">Built for Contractors Like You</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">🎯</span>
+          <span class="card-title">Intelligent Lender Matching</span>
+          <p class="card-body">We analyze your industry, loan purpose, and business profile to connect you only with lenders most likely to approve you — saving you time and protecting your credit.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">💼</span>
+          <span class="card-title">Mission-Driven Network</span>
+          <p class="card-body">CDFIs and SBA-approved lenders who prioritize small business success — with low interest rates and long repayment terms, not just profits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="full-sep"></div>
+
+  <!-- SECTION 4: CALLOUT (dark) -->
+  <div class="callout-section reveal">
+    <div class="callout-box">
+      <span class="section-label" style="color:#7EDDB0;">Ready to Get Funded?</span>
+      <p>Whether you need working capital, equipment financing, or inventory funding — GenerEdge helps you get there faster, with less paperwork and better terms.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CTA (light) -->
+  <div class="cta-section reveal" id="apply">
+    <span class="section-label">Get Started Today</span>
+    <h2 class="cta-title">Ready to Find Your Lender Match?</h2>
+    <div class="btn-group">
+      <a href="#" class="btn-primary">💬 Talk to a Funding Specialist</a>
+      <a href="#" class="btn-secondary">🚀 Apply Here</a>
+    </div>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
